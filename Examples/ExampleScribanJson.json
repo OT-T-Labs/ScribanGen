@@ -1,0 +1,7 @@
+{
+  "namespace": "OTTLabs.Generated",
+  "fields": [
+    { "type": "string", "name": "Name" }
+  ],
+  "start_log": "Debug.Log($\"Hello {Name} from generated script!\");"
+}

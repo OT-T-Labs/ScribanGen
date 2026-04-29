@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read package name
+        id: pkg
+        run: echo "name=$(jq -r .name package.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Build ZIP
+        run: |
+          PKG="${{ steps.pkg.outputs.name }}"
+          VERSION="${GITHUB_REF_NAME#v}"
+          ZIP="${PKG}-${VERSION}.zip"
+          zip -r "$ZIP" . \
+            --exclude ".git/*" \
+            --exclude ".forgejo/*" \
+            --exclude ".gitignore"
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+
+      - name: Create release
+        id: release
+        run: |
+          RELEASE=$(curl -sf -X POST \
+            "${{ github.server_url }}/api/v1/repos/${{ github.repository }}/releases" \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d "{\"tag_name\":\"${GITHUB_REF_NAME}\",\"name\":\"${GITHUB_REF_NAME}\",\"draft\":false,\"prerelease\":false}")
+          echo "id=$(echo "$RELEASE" | jq -r .id)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload ZIP
+        run: |
+          curl -sf -X POST \
+            "${{ github.server_url }}/api/v1/repos/${{ github.repository }}/releases/${{ steps.release.outputs.id }}/assets?name=${ZIP}" \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Content-Type: application/zip" \
+            --data-binary "@${ZIP}"

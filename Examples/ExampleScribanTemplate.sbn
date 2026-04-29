@@ -1,0 +1,19 @@
+// Generated. Do not edit manually.
+using System;
+using UdonSharp;
+using UnityEngine;
+
+namespace {{ namespace }}
+{
+    public class {{ class_name }} : UdonSharpBehaviour
+    {
+        {{ for f in fields }}
+        public {{ f.type }} {{ f.name }};
+        {{ end }}
+
+        void Start()
+        {
+            {{ start_log }}
+        }
+    }
+}

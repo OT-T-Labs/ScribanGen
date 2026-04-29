@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b1e3226b70f6fe4ba7a431a492396d5, type: 3}
+  m_Name: ExampleTemplateBinding
+  m_EditorClassIdentifier: 
+  template: {fileID: -7078847062007156726, guid: 7e70fa8d4680f664fa4251e48db63607,
+    type: 3}
+  jsonData: {fileID: 4900000, guid: 6bfabceea15772b46817f14c0ec29808, type: 3}
+  outputFolder: {fileID: 102900000, guid: 30bdceb8352a8414cbdcd35af756b61a, type: 3}
+  outputFileName: ExampleGeneratedScript.cs
+  outputAssetPathLegacy: Assets/OT&T Labs/ScribanGen/Generated/ExampleGeneratedScript.cs
+  writeOnlyIfChanged: 1
