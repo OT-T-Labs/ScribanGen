@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install tools
+        run: apt-get install -y zip jq
+
       - name: Read package name
         id: pkg
         run: echo "name=$(jq -r .name package.json)" >> "$GITHUB_OUTPUT"
@@ -41,5 +44,11 @@ jobs:
           curl -sf -X POST \
             "${{ github.server_url }}/api/v1/repos/${{ github.repository }}/releases/${{ steps.release.outputs.id }}/assets?name=${ZIP}" \
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Content-Type: application/zip" \
-            --data-binary "@${ZIP}"
+            -F "attachment=@${ZIP}"
+
+      - name: Upload package.json
+        run: |
+          curl -sf -X POST \
+            "${{ github.server_url }}/api/v1/repos/${{ github.repository }}/releases/${{ steps.release.outputs.id }}/assets?name=package.json" \
+            -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
+            -F "attachment=@package.json"
