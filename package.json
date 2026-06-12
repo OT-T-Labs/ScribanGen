@@ -1,6 +1,6 @@
 {
   "name": "de.ott-labs.scriban-gen",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "displayName": "ScribanGen",
   "description": "Scriban template-based code generation for Unity. Renders .sbn templates with JSON or ScriptableObject bindings and writes the output as Unity assets.",
   "unity": "2022.3",
@@ -9,5 +9,5 @@
     "name": "OT&T Labs",
     "url": "https://ott-labs.de"
   },
-  "url": "https://git.ott-labs.de/Eurofurence-VR/ScribanGen/releases/download/v1.0.0/de.ott-labs.scriban-gen-1.0.0.zip"
+  "url": "https://git.ott-labs.de/Eurofurence-VR/ScribanGen/releases/download/v1.0.2/de.ott-labs.scriban-gen-1.0.2.zip"
 }
