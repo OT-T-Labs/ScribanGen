@@ -81,7 +81,7 @@ namespace ScribanGen
                 scriptObject["model"] = model;
             }
 
-            // Force class_name to match the output filename (JSON should NOT provide class_name anymore)
+            // Force class_name to match the output filename (JSON should NOT provide class_name)
             scriptObject["class_name"] = classNameFromFile;
 
             // Add helpers that are useful for C# generation
